@@ -247,12 +247,6 @@ namespace quda {
         configuration */
     qudaError_t launch_error;
 
-    /**
-       @brief Whether the present instance has already been tuned or not
-       @return True if tuned, false if not
-    */
-    bool tuned() const;
-
   public:
     Tunable() : launch_error(QUDA_SUCCESS) { aux[0] = '\0'; }
     virtual ~Tunable() = default;
@@ -267,6 +261,12 @@ namespace quda {
      * @return number of iterations
      */
     virtual int candidate_iter() const { return 2; }
+
+    /**
+       @brief Whether the present instance has already been tuned or not
+       @return True if tuned, false if not
+    */
+    bool tuned() const;
 
     /**
      * @brief Number of candidates to be identified in the 1st phase for the 2nd tuning phase

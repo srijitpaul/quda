@@ -62,7 +62,7 @@ namespace quda
      @return Coordinate of this process
   */
   int comm_coord(int dim);
-
+  int comm_rank_from_coords(const int *coords);
   /**
      Return the global coordinates of this process in the dimension dim
      @param dim Dimension which we are querying
